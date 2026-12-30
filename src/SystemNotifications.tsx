@@ -27,13 +27,13 @@ export function SystemNotifications({
   compact?: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const entries = notices.map((text, index) => ({ text, index })).reverse();
-  const shown = compact && !expanded ? entries.slice(0, 1) : entries;
+  const entries = (compact ? notices : [...notices].reverse()).map((text, index) => ({ text, index }));
+  const shown = compact && !expanded ? entries.slice(0, 4) : entries;
   return (
     <div
       className={
         "device-notices " +
-        (compact && !expanded && notices.length > 1 ? "notice-stacked" : "")
+        (compact && !expanded && notices.length > 4 ? "notice-stacked" : "")
       }
     >
       <div className="notice-cards">
@@ -76,7 +76,7 @@ export function SystemNotifications({
           );
         })}
       </div>
-      {compact && notices.length > 1 && (
+      {compact && notices.length > 4 && (
         <button
           className="notice-expand"
           onClick={() => setExpanded(!expanded)}
