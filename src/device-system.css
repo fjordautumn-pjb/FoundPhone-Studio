@@ -1324,3 +1324,22 @@
   grid-template-rows: repeat(6, 99px);
   grid-auto-rows: 99px;
 }
+
+
+/* Warm orange-pink lock screen for the custom New Year story. */
+.ios18 .device-lock {
+  background: linear-gradient(145deg, #f8b18f 0%, #f29a9d 48%, #d77ca3 100%);
+  color: #fff;
+}
+.ios18 .device-lock .lock-notice {
+  background: #fff3;
+  border-color: #ffffff55;
+}
+.ios18 .device-lock .lock-tools button {
+  background: #ffffff30;
+  color: #fff;
+}
+.ios18 .device-lock .pin-keypad button {
+  background: #ffffff35;
+  border-color: #ffffff45;
+}
