@@ -1061,7 +1061,13 @@
           "value": true
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        }
+      ],
       "next": [
         "new-year-countdown"
       ],
@@ -1240,7 +1246,13 @@
           "value": true
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        }
+      ],
       "next": [
         "new-year-countdown"
       ],
@@ -1419,7 +1431,13 @@
           "value": true
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        }
+      ],
       "next": [
         "new-year-countdown"
       ],
@@ -1598,7 +1616,13 @@
           "value": true
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        }
+      ],
       "next": [
         "new-year-countdown"
       ],
