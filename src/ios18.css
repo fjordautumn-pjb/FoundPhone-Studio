@@ -953,3 +953,113 @@
   font-size: 12px;
 }
 
+
+
+/* Immersive New Year countdown and celebration */
+.ios18 .new-year-countdown-screen,
+.ios18 .new-year-celebration {
+  position: absolute;
+  inset: 0;
+  z-index: 125;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  background: #030306;
+  text-align: center;
+  pointer-events: none;
+}
+.ios18 .new-year-countdown-screen > span {
+  color: #d9d4e8;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+}
+.ios18 .new-year-countdown-screen strong {
+  margin: 8px 0;
+  font-size: 142px;
+  line-height: 1;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 36px #b9a4ff88;
+  animation: new-year-count-tick 0.9s ease both;
+}
+.ios18 .new-year-countdown-screen small {
+  margin-top: 18px;
+  color: #bcb8c9;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+@keyframes new-year-count-tick {
+  from { opacity: 0.25; transform: scale(1.18); }
+  to { opacity: 1; transform: scale(1); }
+}
+.ios18 .new-year-celebration {
+  background:
+    radial-gradient(ellipse at 50% 55%, #19132c 0, #080710 48%, #020204 100%);
+}
+.ios18 .firework-burst {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: new-year-firework 2.4s ease-out infinite;
+}
+.ios18 .burst-left {
+  left: 22%;
+  top: 30%;
+  background: #ffcf78;
+  box-shadow: 0 -54px #ffcf78, 0 54px #ffcf78, 54px 0 #ffcf78, -54px 0 #ffcf78,
+    38px 38px #ffcf78, -38px -38px #ffcf78, 38px -38px #ffcf78, -38px 38px #ffcf78,
+    20px -48px #fff0bf, -20px 48px #fff0bf, 48px 20px #fff0bf, -48px -20px #fff0bf;
+  animation-delay: 0s;
+}
+.ios18 .burst-top {
+  left: 51%;
+  top: 19%;
+  background: #b9a5ff;
+  box-shadow: 0 -43px #b9a5ff, 0 43px #b9a5ff, 43px 0 #b9a5ff, -43px 0 #b9a5ff,
+    30px 30px #e1d6ff, -30px -30px #e1d6ff, 30px -30px #e1d6ff, -30px 30px #e1d6ff;
+  animation-delay: 0.65s;
+}
+.ios18 .burst-right {
+  right: 19%;
+  top: 38%;
+  background: #ff8fa8;
+  box-shadow: 0 -48px #ff8fa8, 0 48px #ff8fa8, 48px 0 #ff8fa8, -48px 0 #ff8fa8,
+    34px 34px #ffd2dc, -34px -34px #ffd2dc, 34px -34px #ffd2dc, -34px 34px #ffd2dc;
+  animation-delay: 1.2s;
+}
+@keyframes new-year-firework {
+  0% { opacity: 0; transform: scale(0.12); }
+  12% { opacity: 1; transform: scale(0.55); }
+  55% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+.ios18 .new-year-greeting {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 22%;
+  z-index: 2;
+  padding: 20px 16px;
+  border: 1px solid #ffffff2a;
+  border-radius: 20px;
+  background: #ffffff0d;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 42px #0006;
+}
+.ios18 .new-year-greeting > span {
+  color: #f2d59b;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+.ios18 .new-year-greeting p {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 600;
+}
