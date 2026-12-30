@@ -71,6 +71,7 @@ export function AppIcon({
   custom = "",
   date,
   time,
+  badge = 0,
 }: {
   id: string;
   name?: string;
@@ -78,6 +79,7 @@ export function AppIcon({
   custom?: string;
   date?: string;
   time?: string;
+  badge?: number;
 }) {
   const a = getApp(id);
   const Icon = a.icon;
@@ -96,6 +98,7 @@ export function AppIcon({
           <Icon size={small ? 21 : 28} strokeWidth={1.65} />
         )}
       </span>
+      {badge > 0 && <span className="app-badge">{badge}</span>}
       {name && <span className="app-name">{name}</span>}
     </span>
   );
@@ -507,6 +510,17 @@ function PhoneRuntime({
                     custom={a.icon}
                     date={s.date || work.phone.date}
                     time={s.time}
+                    badge={
+                      a.id === "wechat"
+                        ? Math.max(
+                            0,
+                            4 -
+                              ["xiaole-msg-1", "zhuang-xiaocheng-msg-1", "murien-msg-1", "muzichen-msg-1"].filter(
+                                (id) => s.read.includes(id),
+                              ).length,
+                          )
+                        : 0
+                    }
                   />
                 )}
                 clearApp={(id) =>
