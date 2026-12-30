@@ -613,7 +613,7 @@ function PhoneRuntime({
           )}
           {!creator && countdown && !locked && (
             <div className="new-year-countdown-screen" role="status" aria-live="assertive">
-              <span>距离新年</span>
+              <span>23:59:{String(60 - countdownSeconds).padStart(2, "0")}</span>
               <strong>{countdownSeconds}</strong>
               <small>把这一刻留给最重要的人</small>
             </div>
