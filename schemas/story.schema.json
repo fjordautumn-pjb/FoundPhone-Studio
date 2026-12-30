@@ -545,7 +545,8 @@
                     "ending",
                     "choice",
                     "clue",
-                    "call"
+                    "call",
+                    "endCall"
                   ]
                 },
                 "key": {
