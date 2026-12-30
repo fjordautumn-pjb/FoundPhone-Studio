@@ -1042,7 +1042,9 @@
   position: absolute;
   left: 26px;
   right: 26px;
-  bottom: 22%;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
   z-index: 2;
   padding: 20px 16px;
   border: 1px solid #ffffff2a;
