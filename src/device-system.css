@@ -1343,3 +1343,26 @@
   background: #ffffff35;
   border-color: #ffffff45;
 }
+
+
+/* Warm orange-pink wallpaper continues after unlocking the New Year phone. */
+.ios18 .phone-screen.wallpaper-sage {
+  background: linear-gradient(145deg, #f8b18f 0%, #f29a9d 48%, #d77ca3 100%);
+}
+.ios18 .phone-screen.wallpaper-sage .home-widget {
+  background: linear-gradient(130deg, #fff4e84d, #ffd7e533);
+  border-color: #ffffff50;
+  color: #fffaf8;
+}
+.ios18 .phone-screen.wallpaper-sage .home-widget span,
+.ios18 .phone-screen.wallpaper-sage .home-widget small {
+  color: #fff2ed;
+}
+.ios18 .phone-screen.wallpaper-sage .home-search {
+  background: #a94e6b38;
+  color: #fff8f7;
+}
+.ios18 .phone-screen.wallpaper-sage .dock {
+  background: #fff0f033;
+  border-color: #ffffff45;
+}
