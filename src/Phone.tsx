@@ -206,11 +206,18 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt)
+        // A completed New Year ending should not trap the player on the
+        // celebration screen after reopening the story. Start a fresh run.
+        if (
+          saved &&
+          saved.state.revision === work.updatedAt &&
+          !saved.state.endings.includes("跨年烟花")
+        ) {
           setOwn(saved.state);
-        else {
+        } else {
           setOwn(dispatch(work, initialRuntime(work), "start"));
-          if (saved) setLoadError("作品已更新，已开始新的进度。");
+          if (saved && !saved.state.endings.includes("跨年烟花"))
+            setLoadError("作品已更新，已开始新的进度。");
         }
         setReady(true);
       })
