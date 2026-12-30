@@ -100,24 +100,25 @@ function MessageList({
   onReadRef.current = onRead;
   const messageIds = items.map((item) => item.id).join("|");
   const [visibleCount, setVisibleCount] = useState(creator ? items.length : Math.min(1, items.length));
+  const readIds = useRef(new Set<string>());
   useEffect(() => {
     if (creator) {
       setVisibleCount(items.length);
       return;
     }
-    setVisibleCount(Math.min(1, items.length));
-    if (whatsapp || items.length <= 1) return;
-    let shown = 1;
-    const timer = window.setInterval(() => {
-      shown += 1;
-      setVisibleCount(Math.min(shown, items.length));
-      if (shown >= items.length) window.clearInterval(timer);
+    if (whatsapp || visibleCount >= items.length) return;
+    const timer = window.setTimeout(() => {
+      setVisibleCount((current) => Math.min(current + 1, items.length));
     }, 1500);
-    return () => window.clearInterval(timer);
-  }, [creator, whatsapp, messageIds, items.length]);
+    return () => window.clearTimeout(timer);
+  }, [creator, whatsapp, messageIds, items.length, visibleCount]);
   useEffect(() => {
     if (creator || !visibleCount) return;
-    items.slice(0, visibleCount).forEach((item) => onReadRef.current(item.id));
+    items.slice(0, visibleCount).forEach((item) => {
+      if (readIds.current.has(item.id)) return;
+      readIds.current.add(item.id);
+      onReadRef.current(item.id);
+    });
   }, [creator, visibleCount, messageIds]);
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
@@ -301,6 +302,7 @@ export function WeChatSkin(p: SkinProps) {
       ) : p.thread ? (
         <>
           <MessageList
+            key={p.thread}
             items={p.items.filter((i) => i.title === p.thread)}
             creator={p.creator}
             onItem={p.onItem}
