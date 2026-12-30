@@ -99,16 +99,30 @@ function MessageList({
   const onReadRef = useRef(onRead);
   onReadRef.current = onRead;
   const messageIds = items.map((item) => item.id).join("|");
+  const [visibleCount, setVisibleCount] = useState(creator ? items.length : Math.min(1, items.length));
   useEffect(() => {
-    if (creator || whatsapp || !items.length) return;
-    const latest = items[items.length - 1];
-    const timer = window.setTimeout(() => onReadRef.current(latest.id), 1500);
-    return () => window.clearTimeout(timer);
-  }, [creator, whatsapp, messageIds]);
+    if (creator) {
+      setVisibleCount(items.length);
+      return;
+    }
+    setVisibleCount(Math.min(1, items.length));
+    if (whatsapp || items.length <= 1) return;
+    let shown = 1;
+    const timer = window.setInterval(() => {
+      shown += 1;
+      setVisibleCount(Math.min(shown, items.length));
+      if (shown >= items.length) window.clearInterval(timer);
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, [creator, whatsapp, messageIds, items.length]);
+  useEffect(() => {
+    if (creator || !visibleCount) return;
+    items.slice(0, visibleCount).forEach((item) => onReadRef.current(item.id));
+  }, [creator, visibleCount, messageIds]);
   return (
     <div className={`skin-messages ${whatsapp ? "wa-wallpaper" : ""}`}>
       <div className="skin-date">{items[0]?.time.slice(0, 10)}</div>
-      {items.map((i) => (
+      {items.slice(0, visibleCount).map((i) => (
         <div
           key={i.id}
           className={`skin-message ${i.outgoing ? "outgoing" : ""}`}
