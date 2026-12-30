@@ -1,16 +1,16 @@
 {
   "scriptVersion": 1,
-  "id": "muzichen-unanswered-call",
-  "title": "穆祉丞的未接来电",
-  "description": "解锁手机后，穆祉丞打来电话。无人接听，三秒后电话自动结束，微信收到六条消息。",
-  "revision": 3,
+  "id": "new-year-2027-phone",
+  "title": "跨年夜的四份新年祝福",
+  "description": "2026年12月31日的跨年夜。解锁手机，按顺序阅读四个人的新年消息，迎接零点。",
+  "revision": 4,
   "phone": {
-    "owner": "姐姐",
-    "date": "2026-10-25",
-    "time": "09:41",
-    "battery": 94,
+    "owner": "小纸",
+    "date": "2026-12-31",
+    "time": "23:16",
+    "battery": 86,
     "network": "5G",
-    "wallpaper": "apple-wwdc26",
+    "wallpaper": "sage",
     "passcode": "1116"
   },
   "installedApps": [
@@ -24,30 +24,21 @@
       "folder": "",
       "icon": ""
     },
+    "phone",
+    "messages",
+    "contacts",
+    "photos",
     {
-      "id": "douyin",
-      "name": "抖音",
+      "id": "notes",
+      "name": "备忘录",
       "installed": true,
       "visible": true,
       "dock": false,
       "folder": "",
       "icon": ""
     },
-    "phone",
-    "messages",
-    "contacts",
-    "photos",
-    {
-      "id": "camera",
-      "name": "相机",
-      "installed": true,
-      "visible": true,
-      "dock": true,
-      "folder": "",
-      "icon": ""
-    },
+    "camera",
     "safari",
-    "notes",
     "calendar",
     "mail",
     "clock",
@@ -90,14 +81,228 @@
   ],
   "contacts": [
     {
+      "id": "xiaole",
+      "name": "小乐",
+      "bio": "微信联系人",
+      "phone": "",
+      "avatar": ""
+    },
+    {
+      "id": "zhuang-xiaocheng",
+      "name": "庄小丞",
+      "bio": "微信联系人",
+      "phone": "",
+      "avatar": ""
+    },
+    {
+      "id": "murien",
+      "name": "穆瑞恩",
+      "bio": "微信联系人",
+      "phone": "",
+      "avatar": ""
+    },
+    {
       "id": "muzichen",
       "name": "穆祉丞",
+      "bio": "微信联系人",
       "phone": "",
-      "avatar": "",
-      "bio": "微信联系人"
+      "avatar": ""
     }
   ],
   "chats": [
+    {
+      "id": "chat-xiaole",
+      "app": "wechat",
+      "title": "小乐",
+      "participants": [
+        "owner",
+        "xiaole"
+      ],
+      "messages": [
+        {
+          "id": "xiaole-msg-1",
+          "title": "小乐",
+          "body": "小纸同学 新年快乐！",
+          "senderId": "xiaole",
+          "hidden": false,
+          "read": false
+        },
+        {
+          "id": "xiaole-msg-2",
+          "title": "小乐",
+          "body": "你有什么不懂的题记得来问我",
+          "senderId": "xiaole",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "xiaole-msg-3",
+          "title": "小乐",
+          "body": "我们说好要考同一所大学",
+          "senderId": "xiaole",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "xiaole-msg-4",
+          "title": "小乐",
+          "body": "你可不许反悔！",
+          "senderId": "xiaole",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "xiaole-msg-5",
+          "title": "小乐",
+          "body": "新的一年也要好好学习呀",
+          "senderId": "xiaole",
+          "hidden": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "id": "chat-zhuang-xiaocheng",
+      "app": "wechat",
+      "title": "庄小丞",
+      "participants": [
+        "owner",
+        "zhuang-xiaocheng"
+      ],
+      "messages": [
+        {
+          "id": "zhuang-xiaocheng-msg-1",
+          "title": "庄小丞",
+          "body": "小纸新年快乐！快点回我消息",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": false,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-2",
+          "title": "庄小丞",
+          "body": "你啥时候来找我",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-3",
+          "title": "庄小丞",
+          "body": "我姐我姐夫带回来最新款的烟花",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-4",
+          "title": "庄小丞",
+          "body": "我就等着你来了一块放",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-5",
+          "title": "庄小丞",
+          "body": "再不来就不让你玩游戏机了！",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-6",
+          "title": "庄小丞",
+          "body": "人呢人呢",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-7",
+          "title": "庄小丞",
+          "body": "你可一定得来",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-8",
+          "title": "庄小丞",
+          "body": "咱俩还得在12点的时候吃12颗葡萄许愿呢",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-9",
+          "title": "庄小丞",
+          "body": "话说你想许什么愿望",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-10",
+          "title": "庄小丞",
+          "body": "你的愿望里面…",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "zhuang-xiaocheng-msg-11",
+          "title": "庄小丞",
+          "body": "会有我吗",
+          "senderId": "zhuang-xiaocheng",
+          "hidden": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "id": "chat-murien",
+      "app": "wechat",
+      "title": "穆瑞恩",
+      "participants": [
+        "owner",
+        "murien"
+      ],
+      "messages": [
+        {
+          "id": "murien-msg-1",
+          "title": "穆瑞恩",
+          "body": "姐姐，新年快乐，恩恩好想你",
+          "senderId": "murien",
+          "hidden": false,
+          "read": false
+        },
+        {
+          "id": "murien-msg-2",
+          "title": "穆瑞恩",
+          "body": "姐姐 你上次给我带的脆升升真好吃！",
+          "senderId": "murien",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "murien-msg-3",
+          "title": "穆瑞恩",
+          "body": "我让妈妈给我买了好多好多，你快来吃呀",
+          "senderId": "murien",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "murien-msg-4",
+          "title": "穆瑞恩",
+          "body": "姐姐 我好想你",
+          "senderId": "murien",
+          "hidden": true,
+          "read": false
+        }
+      ]
+    },
     {
       "id": "chat-muzichen",
       "app": "wechat",
@@ -110,158 +315,837 @@
         {
           "id": "muzichen-msg-1",
           "title": "穆祉丞",
-          "body": "姐姐",
+          "body": "宝宝，新年快乐",
           "senderId": "muzichen",
-          "hidden": true
+          "hidden": false,
+          "read": false
         },
         {
           "id": "muzichen-msg-2",
           "title": "穆祉丞",
-          "body": "在干什么",
+          "body": "新的一年希望我们宝宝越来越漂亮",
           "senderId": "muzichen",
-          "hidden": true
+          "hidden": true,
+          "read": false
         },
         {
           "id": "muzichen-msg-3",
           "title": "穆祉丞",
-          "body": "怎么不找我聊天",
+          "body": "回看这一年",
           "senderId": "muzichen",
-          "hidden": true
+          "hidden": true,
+          "read": false
         },
         {
           "id": "muzichen-msg-4",
           "title": "穆祉丞",
-          "body": "姐姐是不喜欢我了吗",
+          "body": "有忙碌疲惫",
           "senderId": "muzichen",
-          "hidden": true
+          "hidden": true,
+          "read": false
         },
         {
           "id": "muzichen-msg-5",
           "title": "穆祉丞",
-          "body": "姐姐在和谁聊天吗",
+          "body": "有委屈难过",
           "senderId": "muzichen",
-          "hidden": true
+          "hidden": true,
+          "read": false
         },
         {
           "id": "muzichen-msg-6",
           "title": "穆祉丞",
-          "body": "姐姐还爱我吗",
+          "body": "也有很多开心到想要定格下来的时刻。",
           "senderId": "muzichen",
-          "hidden": true
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-7",
+          "title": "穆祉丞",
+          "body": "一想到无论哪一瞬间都有你的陪伴",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-8",
+          "title": "穆祉丞",
+          "body": "我感到好幸福",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-9",
+          "title": "穆祉丞",
+          "body": "宝宝 谢谢你爱我",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-10",
+          "title": "穆祉丞",
+          "body": "我也非常非常爱你",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-11",
+          "title": "穆祉丞",
+          "body": "现在",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-12",
+          "title": "穆祉丞",
+          "body": "可以给丞哥开门了吗",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
+        },
+        {
+          "id": "muzichen-msg-13",
+          "title": "穆祉丞",
+          "body": "抱着花站门口有点冷呀",
+          "senderId": "muzichen",
+          "hidden": true,
+          "read": false
         }
       ]
     }
   ],
-  "content": {},
+  "content": {
+    "notes": [
+      {
+        "id": "new-year-todo",
+        "title": "新年待办清单",
+        "body": "待办：\n1. 每天在穆祉丞出门前拥抱他\n2. 去找庄小丞玩游戏机\n3. 和小乐一起去图书馆\n4. 给穆瑞恩买他最喜欢吃的披萨",
+        "folder": "待办",
+        "kind": "note"
+      }
+    ],
+    "photos": [
+      {
+        "id": "album-muzichen",
+        "title": "和穆祉丞",
+        "body": "相册分组：和穆祉丞",
+        "folder": "和穆祉丞",
+        "kind": "note"
+      },
+      {
+        "id": "album-murien",
+        "title": "和穆瑞恩",
+        "body": "相册分组：和穆瑞恩",
+        "folder": "和穆瑞恩",
+        "kind": "note"
+      },
+      {
+        "id": "album-zhuang-xiaocheng",
+        "title": "和庄小丞",
+        "body": "相册分组：和庄小丞",
+        "folder": "和庄小丞",
+        "kind": "note"
+      },
+      {
+        "id": "album-xiaole",
+        "title": "和小乐",
+        "body": "相册分组：和小乐",
+        "folder": "和小乐",
+        "kind": "note"
+      }
+    ]
+  },
   "variables": {},
   "events": [
     {
-      "id": "after-unlock-call",
-      "label": "解锁后穆祉丞来电",
+      "id": "read-xiaole-1",
+      "label": "阅读小乐第1条消息后显示下一条",
       "type": "event",
-      "event": "password",
-      "target": "1116",
+      "event": "read",
+      "target": "xiaole-msg-1",
       "actions": [
-        {
-          "type": "call",
-          "key": "call-muzichen",
-          "value": "穆祉丞"
-        }
-      ],
-      "next": [
-        "ring-for-three-seconds"
-      ],
-      "once": true
-    },
-    {
-      "id": "ring-for-three-seconds",
-      "label": "等待三秒",
-      "type": "delay",
-      "delayMs": 3000,
-      "next": [
-        "missed-call-messages"
-      ],
-      "once": true
-    },
-    {
-      "id": "missed-call-messages",
-      "label": "自动结束未接来电并收到微信",
-      "type": "action",
-      "actions": [
-        {
-          "type": "endCall",
-          "key": "call-muzichen",
-          "value": "ended"
-        },
         {
           "type": "unlock",
-          "key": "muzichen-msg-1",
+          "key": "xiaole-msg-2",
           "value": true
-        },
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-xiaole-2",
+      "label": "阅读小乐第2条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "xiaole-msg-2",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "xiaole-msg-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-xiaole-3",
+      "label": "阅读小乐第3条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "xiaole-msg-3",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "xiaole-msg-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-xiaole-4",
+      "label": "阅读小乐第4条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "xiaole-msg-4",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "xiaole-msg-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-1",
+      "label": "阅读庄小丞第1条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-1",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-2",
+      "label": "阅读庄小丞第2条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-2",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-3",
+      "label": "阅读庄小丞第3条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-3",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-4",
+      "label": "阅读庄小丞第4条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-4",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-5",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-5",
+      "label": "阅读庄小丞第5条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-5",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-6",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-6",
+      "label": "阅读庄小丞第6条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-6",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-7",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-7",
+      "label": "阅读庄小丞第7条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-7",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-8",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-8",
+      "label": "阅读庄小丞第8条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-8",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-9",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-9",
+      "label": "阅读庄小丞第9条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-9",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-10",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-zhuang-xiaocheng-10",
+      "label": "阅读庄小丞第10条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-10",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "zhuang-xiaocheng-msg-11",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-murien-1",
+      "label": "阅读穆瑞恩第1条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "murien-msg-1",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "murien-msg-2",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-murien-2",
+      "label": "阅读穆瑞恩第2条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "murien-msg-2",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "murien-msg-3",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-murien-3",
+      "label": "阅读穆瑞恩第3条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "murien-msg-3",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "murien-msg-4",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-1",
+      "label": "阅读穆祉丞第1条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-1",
+      "actions": [
         {
           "type": "unlock",
           "key": "muzichen-msg-2",
           "value": true
-        },
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-2",
+      "label": "阅读穆祉丞第2条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-2",
+      "actions": [
         {
           "type": "unlock",
           "key": "muzichen-msg-3",
           "value": true
-        },
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-3",
+      "label": "阅读穆祉丞第3条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-3",
+      "actions": [
         {
           "type": "unlock",
           "key": "muzichen-msg-4",
           "value": true
-        },
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-4",
+      "label": "阅读穆祉丞第4条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-4",
+      "actions": [
         {
           "type": "unlock",
           "key": "muzichen-msg-5",
           "value": true
-        },
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-5",
+      "label": "阅读穆祉丞第5条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-5",
+      "actions": [
         {
           "type": "unlock",
           "key": "muzichen-msg-6",
           "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-6",
+      "label": "阅读穆祉丞第6条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-6",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-7",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-7",
+      "label": "阅读穆祉丞第7条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-7",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-8",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-8",
+      "label": "阅读穆祉丞第8条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-8",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-9",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-9",
+      "label": "阅读穆祉丞第9条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-9",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-10",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-10",
+      "label": "阅读穆祉丞第10条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-10",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-11",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-11",
+      "label": "阅读穆祉丞第11条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-11",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-12",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "read-muzichen-12",
+      "label": "阅读穆祉丞第12条消息后显示下一条",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-12",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "muzichen-msg-13",
+          "value": true
+        }
+      ],
+      "next": [],
+      "once": true
+    },
+    {
+      "id": "all-read-xiaole",
+      "label": "小乐最后一条消息阅读后检查跨年条件",
+      "type": "event",
+      "event": "read",
+      "target": "xiaole-msg-5",
+      "conditions": [
+        {
+          "key": "read:xiaole-msg-5",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:zhuang-xiaocheng-msg-11",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:murien-msg-4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:muzichen-msg-13",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
         },
         {
           "type": "notification",
           "key": "wechat",
-          "value": "穆祉丞：姐姐"
-        },
-        {
-          "type": "notification",
-          "key": "wechat",
-          "value": "穆祉丞：在干什么"
-        },
-        {
-          "type": "notification",
-          "key": "wechat",
-          "value": "穆祉丞：怎么不找我聊天"
-        },
-        {
-          "type": "notification",
-          "key": "wechat",
-          "value": "穆祉丞：姐姐是不喜欢我了吗"
-        },
-        {
-          "type": "notification",
-          "key": "wechat",
-          "value": "穆祉丞：姐姐在和谁聊天吗"
-        },
-        {
-          "type": "notification",
-          "key": "wechat",
-          "value": "穆祉丞：姐姐还爱我吗"
+          "value": "跨年倒计时开始"
         }
       ],
       "next": [
-        "missed-call-ending"
+        "midnight-countdown"
       ],
       "once": true
     },
     {
-      "id": "missed-call-ending",
-      "label": "未接来电结束，六条微信消息已送达",
+      "id": "all-read-zhuang-xiaocheng",
+      "label": "庄小丞最后一条消息阅读后检查跨年条件",
+      "type": "event",
+      "event": "read",
+      "target": "zhuang-xiaocheng-msg-11",
+      "conditions": [
+        {
+          "key": "read:xiaole-msg-5",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:zhuang-xiaocheng-msg-11",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:murien-msg-4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:muzichen-msg-13",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "跨年倒计时开始"
+        }
+      ],
+      "next": [
+        "midnight-countdown"
+      ],
+      "once": true
+    },
+    {
+      "id": "all-read-murien",
+      "label": "穆瑞恩最后一条消息阅读后检查跨年条件",
+      "type": "event",
+      "event": "read",
+      "target": "murien-msg-4",
+      "conditions": [
+        {
+          "key": "read:xiaole-msg-5",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:zhuang-xiaocheng-msg-11",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:murien-msg-4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:muzichen-msg-13",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "跨年倒计时开始"
+        }
+      ],
+      "next": [
+        "midnight-countdown"
+      ],
+      "once": true
+    },
+    {
+      "id": "all-read-muzichen",
+      "label": "穆祉丞最后一条消息阅读后检查跨年条件",
+      "type": "event",
+      "event": "read",
+      "target": "muzichen-msg-13",
+      "conditions": [
+        {
+          "key": "read:xiaole-msg-5",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:zhuang-xiaocheng-msg-11",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:murien-msg-4",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "read:muzichen-msg-13",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "23:59:55"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "跨年倒计时开始"
+        }
+      ],
+      "next": [
+        "midnight-countdown"
+      ],
+      "once": true
+    },
+    {
+      "id": "midnight-countdown",
+      "label": "跨年五秒倒计时",
+      "type": "delay",
+      "delayMs": 5000,
+      "actions": [
+        {
+          "type": "time",
+          "key": "clock",
+          "value": "00:00"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "小乐：新年快乐！🎆"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "庄小丞：新年快乐！🎆"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "穆瑞恩：新年快乐！🎆"
+        },
+        {
+          "type": "notification",
+          "key": "wechat",
+          "value": "穆祉丞：新年快乐！🎆"
+        }
+      ],
+      "next": [
+        "new-year-ending"
+      ],
+      "once": true
+    },
+    {
+      "id": "new-year-ending",
+      "label": "此刻最幸福的人正在读这段话，新年快乐",
       "type": "ending",
       "next": [],
       "once": true
@@ -269,24 +1153,175 @@
   ],
   "tests": [
     {
-      "name": "unlock-and-missed-call",
+      "name": "four-chats-read-then-new-year",
       "steps": [
         {
-          "event": "password",
-          "target": "1116"
+          "event": "read",
+          "target": "xiaole-msg-1"
         },
         {
-          "advanceMs": 3000
+          "event": "read",
+          "target": "xiaole-msg-2"
+        },
+        {
+          "event": "read",
+          "target": "xiaole-msg-3"
+        },
+        {
+          "event": "read",
+          "target": "xiaole-msg-4"
+        },
+        {
+          "event": "read",
+          "target": "xiaole-msg-5"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-1"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-2"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-3"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-4"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-5"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-6"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-7"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-8"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-9"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-10"
+        },
+        {
+          "event": "read",
+          "target": "zhuang-xiaocheng-msg-11"
+        },
+        {
+          "event": "read",
+          "target": "murien-msg-1"
+        },
+        {
+          "event": "read",
+          "target": "murien-msg-2"
+        },
+        {
+          "event": "read",
+          "target": "murien-msg-3"
+        },
+        {
+          "event": "read",
+          "target": "murien-msg-4"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-1"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-2"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-3"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-4"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-5"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-6"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-7"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-8"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-9"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-10"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-11"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-12"
+        },
+        {
+          "event": "read",
+          "target": "muzichen-msg-13"
+        },
+        {
+          "advanceMs": 5000
         }
       ],
-      "ending": "未接来电结束，六条微信消息已送达",
+      "ending": "此刻最幸福的人正在读这段话，新年快乐",
       "expectUnlocked": [
-        "muzichen-msg-1",
+        "xiaole-msg-2",
+        "xiaole-msg-3",
+        "xiaole-msg-4",
+        "xiaole-msg-5",
+        "zhuang-xiaocheng-msg-2",
+        "zhuang-xiaocheng-msg-3",
+        "zhuang-xiaocheng-msg-4",
+        "zhuang-xiaocheng-msg-5",
+        "zhuang-xiaocheng-msg-6",
+        "zhuang-xiaocheng-msg-7",
+        "zhuang-xiaocheng-msg-8",
+        "zhuang-xiaocheng-msg-9",
+        "zhuang-xiaocheng-msg-10",
+        "zhuang-xiaocheng-msg-11",
+        "murien-msg-2",
+        "murien-msg-3",
+        "murien-msg-4",
         "muzichen-msg-2",
         "muzichen-msg-3",
         "muzichen-msg-4",
         "muzichen-msg-5",
-        "muzichen-msg-6"
+        "muzichen-msg-6",
+        "muzichen-msg-7",
+        "muzichen-msg-8",
+        "muzichen-msg-9",
+        "muzichen-msg-10",
+        "muzichen-msg-11",
+        "muzichen-msg-12",
+        "muzichen-msg-13"
       ]
     }
   ]
