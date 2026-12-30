@@ -358,9 +358,27 @@
   "content": {
     "notes": [
       {
-        "id": "new-year-todo",
-        "title": "新年待办清单",
-        "body": "1. 每天在穆祉丞出门前拥抱他\n2. 去找庄小丞玩游戏机\n3. 和小乐一起去图书馆\n4. 给穆瑞恩买他最喜欢吃的披萨",
+        "id": "todo-hug-muzichen",
+        "title": "每天抱抱穆祉丞",
+        "body": "每天在穆祉丞出门前拥抱他",
+        "folder": "待办"
+      },
+      {
+        "id": "todo-game-zhuang",
+        "title": "和庄小丞玩游戏机",
+        "body": "去找庄小丞玩游戏机",
+        "folder": "待办"
+      },
+      {
+        "id": "todo-library-xiaole",
+        "title": "和小乐去图书馆",
+        "body": "和小乐一起去图书馆",
+        "folder": "待办"
+      },
+      {
+        "id": "todo-pizza-murien",
+        "title": "给穆瑞恩买披萨",
+        "body": "给穆瑞恩买他最喜欢吃的披萨",
         "folder": "待办"
       }
     ],
