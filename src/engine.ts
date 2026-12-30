@@ -46,6 +46,9 @@ function apply(a: Action, s: Runtime, w: Work) {
     case "notification":
       s.notifications.push(String(a.value));
       break;
+    case "endCall":
+      s.incomingCall = null;
+      break;
     case "call":
       s.notifications.push(`${String(a.value)} 来电`);
       s.incomingCall = {
