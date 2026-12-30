@@ -292,6 +292,11 @@ function PhoneRuntime({
   }, [app, work.apps]);
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
   const plugin = getApp(app);
+  const countdown = s.scheduled?.find((item) => item.nodeId === "new-year-countdown");
+  const countdownSeconds = countdown
+    ? Math.max(1, Math.ceil((countdown.due - (s.elapsedMs ?? 0)) / 1000))
+    : 0;
+  const newYearComplete = s.endings.includes("跨年烟花");
   useEffect(() => {
     const count = s.notifications.length;
     if (!locked && work.phone.notifications && count > noticesSeen.current) {
@@ -592,7 +597,25 @@ function PhoneRuntime({
               ))}
             </div>
           )}
-          {!creator && s.endings.length > 0 && !locked && (
+          {!creator && countdown && !locked && (
+            <div className="new-year-countdown-screen" role="status" aria-live="assertive">
+              <span>距离新年</span>
+              <strong>{countdownSeconds}</strong>
+              <small>把这一刻留给最重要的人</small>
+            </div>
+          )}
+          {!creator && newYearComplete && !locked && (
+            <div className="new-year-celebration" role="status" aria-live="polite">
+              <span className="firework-burst burst-left" aria-hidden="true" />
+              <span className="firework-burst burst-top" aria-hidden="true" />
+              <span className="firework-burst burst-right" aria-hidden="true" />
+              <div className="new-year-greeting">
+                <span>2027 · HAPPY NEW YEAR</span>
+                <p>此刻最幸福的人正在读这段话，新年快乐</p>
+              </div>
+            </div>
+          )}
+          {!creator && s.endings.length > 0 && !locked && !newYearComplete && (
             <div className="story-overlay ending">
               <span className="eyebrow">ENDING · {s.endings.length}</span>
               <h2>故事在这里停泊。</h2>
