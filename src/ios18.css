@@ -1063,3 +1063,28 @@
   line-height: 1.65;
   font-weight: 600;
 }
+
+
+.ios18 .app-icon-wrap {
+  position: relative;
+}
+.ios18 .app-badge {
+  position: absolute;
+  z-index: 4;
+  top: -5px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  background: #ff3b30;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  box-shadow: 0 1px 4px #0003;
+}
