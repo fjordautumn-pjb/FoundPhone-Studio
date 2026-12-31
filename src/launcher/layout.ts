@@ -94,6 +94,51 @@ export function validateLayout(raw: unknown, input: Work) {
     store.visible = true;
     store.folder = "";
   }
+  if (w.id === "new-year-2027-phone" && layout.previewLayoutRevision < 2) {
+    const uninstall = new Set([
+      "forum", "whatsapp", "instagram", "twitter", "telegram", "discord",
+      "youtube", "line", "snapchat", "facebook", "messenger", "reddit",
+      "spotify", "netflix", "pinterest", "threads", "kakao",
+    ]);
+    for (const app of layout.apps) {
+      if (uninstall.has(app.id)) {
+        app.installed = false;
+        app.visible = false;
+        app.dock = false;
+        app.folder = "";
+        delete layout.positions[app.id];
+      }
+      if (["redbook", "bilibili", "alipay", "taobao", "netease", "delivery", "tiktok", "safari"].includes(app.id)) {
+        app.installed = true;
+        app.visible = true;
+        app.dock = false;
+        app.folder = "";
+        layout.positions[app.id] = {
+          page: 1,
+          x: ["redbook", "netease"].includes(app.id) ? 0 :
+             ["bilibili", "delivery"].includes(app.id) ? 1 :
+             ["alipay", "tiktok"].includes(app.id) ? 2 : 3,
+          y: ["redbook", "bilibili", "alipay", "taobao"].includes(app.id) ? 0 : 1,
+        };
+      }
+      if (app.id === "wechat") {
+        app.installed = true;
+        app.visible = true;
+        app.dock = true;
+        app.folder = "";
+        delete layout.positions[app.id];
+      }
+    }
+    layout.order = [
+      ...layout.order.filter((id) => ![
+        "redbook", "bilibili", "alipay", "taobao", "netease",
+        "delivery", "tiktok", "safari", "wechat",
+      ].includes(id)),
+      "redbook", "bilibili", "alipay", "taobao",
+      "netease", "delivery", "tiktok", "safari",
+    ];
+    layout.previewLayoutRevision = 2;
+  }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
     for (const app of layout.apps) {
