@@ -3,7 +3,7 @@
   "id": "new-year-2027-phone",
   "title": "跨年夜的四份新年祝福",
   "description": "2026年12月31日的跨年夜。解锁手机，依次打开四个人的微信聊天，读完全部消息后迎接新年。",
-  "revision": 7,
+  "revision": 8,
   "phone": {
     "owner": "小纸",
     "date": "2026-12-31",
@@ -41,10 +41,12 @@
     },
     {
       "id": "safari",
+      "name": "浏览器",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     "notes",
     "calendar",
@@ -64,171 +66,219 @@
     "weibo",
     {
       "id": "redbook",
+      "name": "小红书",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "bilibili",
+      "name": "哔哩哔哩",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "alipay",
+      "name": "支付宝",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "taobao",
+      "name": "淘宝",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "netease",
+      "name": "网易云音乐",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "delivery",
+      "name": "外卖",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "forum",
+      "name": "论坛",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "whatsapp",
+      "name": "WhatsApp",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "instagram",
+      "name": "Instagram",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "tiktok",
+      "name": "抖音",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "twitter",
+      "name": "Twitter",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "telegram",
+      "name": "Telegram",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "discord",
+      "name": "Discord",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "youtube",
+      "name": "YouTube",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "line",
+      "name": "LINE",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "snapchat",
+      "name": "Snapchat",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "facebook",
+      "name": "Facebook",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "messenger",
+      "name": "Messenger",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "reddit",
+      "name": "Reddit",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "spotify",
+      "name": "Spotify",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "netflix",
+      "name": "Netflix",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "pinterest",
+      "name": "Pinterest",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "threads",
+      "name": "Threads",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     },
     {
       "id": "kakao",
+      "name": "Kakao",
       "installed": false,
       "visible": false,
       "dock": false,
-      "folder": ""
+      "folder": "",
+      "icon": ""
     }
   ],
   "contacts": [
