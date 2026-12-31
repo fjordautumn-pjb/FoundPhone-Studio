@@ -3,7 +3,7 @@
   "id": "new-year-2027-phone",
   "title": "跨年夜的四份新年祝福",
   "description": "2026年12月31日的跨年夜。解锁手机，依次打开四个人的微信聊天，读完全部消息后迎接新年。",
-  "revision": 5,
+  "revision": 6,
   "phone": {
     "owner": "小纸",
     "date": "2026-12-31",
@@ -22,7 +22,7 @@
       "name": "微信",
       "installed": true,
       "visible": true,
-      "dock": false,
+      "dock": true,
       "folder": "",
       "icon": ""
     },
@@ -39,7 +39,13 @@
       "folder": "",
       "icon": ""
     },
-    "safari",
+    {
+      "id": "safari",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
     "notes",
     "calendar",
     "mail",
@@ -56,30 +62,174 @@
     "settings",
     "qq",
     "weibo",
-    "redbook",
-    "bilibili",
-    "alipay",
-    "taobao",
-    "netease",
-    "delivery",
-    "forum",
-    "whatsapp",
-    "instagram",
-    "tiktok",
-    "twitter",
-    "telegram",
-    "discord",
-    "youtube",
-    "line",
-    "snapchat",
-    "facebook",
-    "messenger",
-    "reddit",
-    "spotify",
-    "netflix",
-    "pinterest",
-    "threads",
-    "kakao"
+    {
+      "id": "redbook",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "bilibili",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "alipay",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "taobao",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "netease",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "delivery",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "forum",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "whatsapp",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "instagram",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "tiktok",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "twitter",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "telegram",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "discord",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "youtube",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "line",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "snapchat",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "facebook",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "messenger",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "reddit",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "spotify",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "netflix",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "pinterest",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "threads",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    },
+    {
+      "id": "kakao",
+      "installed": false,
+      "visible": false,
+      "dock": false,
+      "folder": ""
+    }
   ],
   "contacts": [
     {
