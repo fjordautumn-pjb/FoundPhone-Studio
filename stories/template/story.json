@@ -3,7 +3,7 @@
   "id": "new-year-2027-phone",
   "title": "新年快乐",
   "description": "2026年12月31日的跨年夜。解锁手机，依次打开四个人的微信聊天，读完全部消息后迎接新年。",
-  "revision": 16,
+  "revision": 17,
   "phone": {
     "owner": "小纸",
     "date": "2026-12-31",
@@ -1117,7 +1117,8 @@
         "folder": "世界时钟",
         "meta": {
           "clockType": "world",
-          "city": "法国巴黎时间"
+          "city": "法国巴黎时间",
+          "timeZone": "Europe/Paris"
         }
       },
       {
@@ -1127,7 +1128,8 @@
         "folder": "世界时钟",
         "meta": {
           "clockType": "world",
-          "city": "北京时间"
+          "city": "北京时间",
+          "timeZone": "Asia/Shanghai"
         }
       },
       {
@@ -1137,7 +1139,8 @@
         "folder": "世界时钟",
         "meta": {
           "clockType": "world",
-          "city": "马尔代夫时间"
+          "city": "马尔代夫时间",
+          "timeZone": "Indian/Maldives"
         }
       }
     ],

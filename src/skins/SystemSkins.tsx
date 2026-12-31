@@ -572,6 +572,22 @@ export function ClockSkin(p: Props) {
   const list = items.filter((item) =>
     tab === "世界时钟" ? isWorldClock(item) : !isWorldClock(item),
   );
+  const worldTime = (item: Item) => {
+    const zone = meta(item, "timeZone");
+    const sourceTime = p.virtualTime || item.time.slice(-5);
+    if (zone && /^\d{2}:\d{2}$/.test(sourceTime) && /^\d{4}-\d{2}-\d{2}/.test(item.time)) {
+      try {
+        // These authored world clocks use the story phone's Beijing time.
+        const instant = new Date(`${item.time.slice(0, 10)}T${sourceTime}:00+08:00`);
+        return new Intl.DateTimeFormat("zh-CN", {
+          timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+        }).format(instant);
+      } catch {
+        // Retain a safe authored display if an invalid zone is supplied.
+      }
+    }
+    return meta(item, "clock", item.time.slice(-5));
+  };
   const [enabled, setEnabled] = useSkinState<string[]>(p, "alarms", []),
     [seconds, setSeconds] = useState(0),
     [running, setRunning] = useState(false);
@@ -609,7 +625,7 @@ export function ClockSkin(p: Props) {
           list.map((i) => (
             <div className="alarm-row" key={i.id}>
               <button onClick={() => p.onItem(i)}>
-                <time>{meta(i, "clock", i.time.slice(-5))}</time>
+                <time>{tab === "世界时钟" ? worldTime(i) : meta(i, "clock", i.time.slice(-5))}</time>
                 <small>
                   {tab === "世界时钟" ? meta(i, "city", i.title) : i.title}
                 </small>
