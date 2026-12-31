@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import blank from "../../stories/blank/story.json";
+import template from "../../stories/template/story.json";
 import { compileStory } from "../story-engine/compiler";
 import {
   defaultLayout,
@@ -116,4 +117,28 @@ it("migrates preview folders once while preserving custom folders and widgets", 
   expect(
     validateLayout(migrated, w).apps.find((a) => a.id === "wechat")!.folder,
   ).toBe("作者新建文件夹");
+});
+
+
+it("keeps the requested New Year apps, moves four icons and Safari to page two, and docks WeChat", () => {
+  const w = compileStory(template).work;
+  const old = defaultLayout(w);
+  old.previewLayoutRevision = 1;
+  old.apps.forEach((app) => {
+    app.installed = true;
+    app.visible = true;
+    app.dock = false;
+    app.folder = "";
+  });
+  const migrated = validateLayout(old, w);
+  for (const id of ["redbook", "bilibili", "alipay", "taobao", "netease", "delivery", "tiktok", "safari"]) {
+    const app = migrated.apps.find((item) => item.id === id)!;
+    expect(app.installed && app.visible && !app.dock).toBe(true);
+    expect(migrated.positions[id]?.page).toBe(1);
+  }
+  expect(migrated.apps.find((item) => item.id === "wechat")?.dock).toBe(true);
+  for (const id of ["forum", "whatsapp", "instagram", "twitter", "telegram", "discord", "youtube", "line", "snapchat", "facebook", "messenger", "reddit", "spotify", "netflix", "pinterest", "threads", "kakao"]) {
+    const app = migrated.apps.find((item) => item.id === id)!;
+    expect(app.installed || app.visible).toBe(false);
+  }
 });
