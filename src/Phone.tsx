@@ -65,6 +65,10 @@ import {
 } from "./schema";
 import { dispatch, choose, visible, advance } from "./engine";
 import { db } from "./persistence";
+const newYearReminderApps = new Set([
+  "photos", "notes", "calendar", "clock", "reminders", "maps",
+  "weather", "qq", "weibo", "netease",
+]);
 export function AppIcon({
   id,
   name,
@@ -73,6 +77,7 @@ export function AppIcon({
   date,
   time,
   badge = 0,
+  badgeDot = false,
 }: {
   id: string;
   name?: string;
@@ -81,6 +86,7 @@ export function AppIcon({
   date?: string;
   time?: string;
   badge?: number;
+  badgeDot?: boolean;
 }) {
   const a = getApp(id);
   const Icon = a.icon;
@@ -99,7 +105,7 @@ export function AppIcon({
           <Icon size={small ? 21 : 28} strokeWidth={1.65} />
         )}
       </span>
-      {badge > 0 && <span className="app-badge">{badge}</span>}
+      {badge > 0 ? <span className="app-badge">{badge}</span> : badgeDot ? <span className="app-badge app-badge-dot" aria-label="有提醒" /> : null}
       {name && <span className="app-name">{name}</span>}
     </span>
   );
@@ -332,7 +338,7 @@ function PhoneRuntime({
       style={{ "--phone-scale": deviceScale } as CSSProperties}
       className={`phone-shell ios18 ${work.phone.theme === "dark" ? "dark-phone" : ""}`}
     >
-      <StoryMusicProvider enabled={!creator && work.id === "new-year-2027-phone"} finished={newYearComplete}>
+      <StoryMusicProvider enabled={!creator && work.id === "new-year-2027-phone"}>
       <KeyboardContext.Provider value={setKeyboard}>
         <div
           className={`phone-screen wallpaper-${work.phone.wallpaper} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
@@ -519,6 +525,7 @@ function PhoneRuntime({
                     custom={a.icon}
                     date={s.date || work.phone.date}
                     time={s.time}
+                    badgeDot={!creator && work.id === "new-year-2027-phone" && newYearReminderApps.has(a.id)}
                     badge={
                       a.id === "wechat"
                         ? Math.max(

@@ -1090,3 +1090,11 @@
   font-weight: 700;
   box-shadow: 0 1px 4px #0003;
 }
+
+/* Decorative notification dots for the requested New Year story apps. */
+.ios18 .app-badge.app-badge-dot {
+  width: 17px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0;
+}

@@ -9,7 +9,7 @@ import {
 } from "react";
 
 export const storyTrackId = "netease-song-yintian";
-type PlaybackStatus = "waiting" | "playing" | "paused" | "finished" | "error";
+type PlaybackStatus = "waiting" | "playing" | "paused" | "error";
 type StoryMusic = {
   status: PlaybackStatus;
   playing: boolean;
@@ -26,11 +26,9 @@ export const useStoryMusic = () => useContext(Context);
 // closing, or switching apps never starts another copy of the song.
 export function StoryMusicProvider({
   enabled,
-  finished,
   children,
 }: {
   enabled: boolean;
-  finished: boolean;
   children: ReactNode;
 }) {
   const element = useRef<HTMLAudioElement>(null);
@@ -39,7 +37,7 @@ export function StoryMusicProvider({
   const [progress, setProgress] = useState(0);
   const play = useCallback(() => {
     const audio = element.current;
-    if (!audio || finished || !enabled) return;
+    if (!audio || !enabled) return;
     wanted.current = true;
     if (!audio.paused) return;
     setStatus("waiting");
@@ -49,10 +47,10 @@ export function StoryMusicProvider({
       if (name === "AbortError") return;
       setStatus(name === "NotAllowedError" ? "waiting" : "error");
     });
-  }, [enabled, finished]);
+  }, [enabled]);
   const toggle = () => {
     const audio = element.current;
-    if (!audio || finished) return;
+    if (!audio) return;
     if (audio.paused) {
       play();
     } else {
@@ -63,7 +61,7 @@ export function StoryMusicProvider({
   };
   const seek = (percent: number) => {
     const audio = element.current;
-    if (!audio || !Number.isFinite(audio.duration) || finished) return;
+    if (!audio || !Number.isFinite(audio.duration)) return;
     audio.currentTime = Math.max(0, Math.min(1, percent / 100)) * audio.duration;
     setProgress(percent);
   };
@@ -71,12 +69,6 @@ export function StoryMusicProvider({
   useEffect(() => {
     const audio = element.current;
     if (!enabled || !audio) return;
-    if (finished) {
-      wanted.current = false;
-      audio.pause();
-      setStatus("finished");
-      return;
-    }
     // Autoplay works where permitted; where it is blocked, the first real
     // tap, swipe or keyboard interaction is the allowed activation.
     // Explicit player controls are excluded so the user can always pause.
@@ -95,12 +87,12 @@ export function StoryMusicProvider({
       events.forEach((name) => document.removeEventListener(name, activate, true));
       audio.pause();
     };
-  }, [enabled, finished, play]);
+  }, [enabled, play]);
 
   const current: StoryMusic | null = enabled
     ? {
-        status: finished ? "finished" : status,
-        playing: !finished && status === "playing",
+        status,
+        playing: status === "playing",
         progress,
         play,
         toggle,
@@ -119,11 +111,11 @@ export function StoryMusicProvider({
           preload="auto"
           hidden
           onPlaying={() => {
-            if (wanted.current && !finished) setStatus("playing");
+            if (wanted.current) setStatus("playing");
             else element.current?.pause();
           }}
           onPause={() => {
-            if (!wanted.current && !finished) setStatus("paused");
+            if (!wanted.current) setStatus("paused");
           }}
           onTimeUpdate={(e) => {
             const audio = e.currentTarget;
@@ -131,7 +123,7 @@ export function StoryMusicProvider({
               setProgress((audio.currentTime / audio.duration) * 100);
           }}
           onError={() => {
-            if (!finished) setStatus("error");
+            setStatus("error");
           }}
         />
       )}
