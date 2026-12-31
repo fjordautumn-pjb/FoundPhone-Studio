@@ -3,29 +3,20 @@
   "id": "new-year-2027-phone",
   "title": "跨年夜的四份新年祝福",
   "description": "2026年12月31日的跨年夜。解锁手机，依次打开四个人的微信聊天，读完全部消息后迎接新年。",
-  "revision": 10,
+  "revision": 11,
   "phone": {
     "owner": "小纸",
     "date": "2026-12-31",
     "time": "23:16",
     "battery": 86,
     "network": "5G",
-    "wallpaper": "sage",
-    "theme": "light",
+    "wallpaper": "orange-pink",
+    "theme": "orange-pink",
     "passcode": "1116",
     "notifications": true
   },
   "installedApps": [
     "appstore",
-    {
-      "id": "wechat",
-      "name": "微信",
-      "installed": true,
-      "visible": true,
-      "dock": true,
-      "folder": "",
-      "icon": ""
-    },
     "phone",
     "messages",
     "contacts",
@@ -45,7 +36,7 @@
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": "",
+      "folder": "第二页",
       "icon": ""
     },
     "notes",
@@ -54,23 +45,37 @@
     "clock",
     "reminders",
     "files",
-    "music",
     "maps",
     "weather",
-    "wallet",
     "health",
     "find",
     "calculator",
     "settings",
-    "qq",
-    "weibo",
+    {
+      "id": "qq",
+      "name": "QQ",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "weibo",
+      "name": "微博",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
     {
       "id": "redbook",
       "name": "小红书",
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": "",
+      "folder": "第二页",
       "icon": ""
     },
     {
@@ -79,7 +84,7 @@
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": "",
+      "folder": "第二页",
       "icon": ""
     },
     {
@@ -88,7 +93,7 @@
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": "",
+      "folder": "第二页",
       "icon": ""
     },
     {
@@ -97,7 +102,7 @@
       "installed": true,
       "visible": true,
       "dock": false,
-      "folder": "",
+      "folder": "第二页",
       "icon": ""
     },
     {
@@ -277,6 +282,15 @@
       "installed": false,
       "visible": false,
       "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "installed": true,
+      "visible": true,
+      "dock": true,
       "folder": "",
       "icon": ""
     }
@@ -595,28 +609,16 @@
   "content": {
     "notes": [
       {
-        "id": "todo-hug-muzichen",
-        "title": "每天抱抱穆祉丞",
-        "body": "每天在穆祉丞出门前拥抱他",
-        "folder": "待办"
+        "id": "note-pea-shoots",
+        "title": "豌豆尖必须煮清汤",
+        "body": "豌豆尖必须在清汤🍲🥬里头煮，不在清汤里头煮我不得吃😤❌！我从小都没吃过红汤🌶️🥵的豌豆尖儿，只能吃清汤🥣✨。因为清汤那个啷个说呀🤔，它煮出来就是你吃进去那一口😋👄，它有有股香味儿🌸💨，就是可能就是那个汤汤料那个料的味道不一样👌🍵。然后它就是那个味道就是很香🌿💖，但是豌豆尖本身就香啊💯😋！\n你一放进那个红汤里头，我的天我遭不住我说实话兄弟🤧🤦‍♀️🙅‍♀️，那个红汤里头就是很辣🌶️🔥💥，然后辣辣了你又吃不了🥵😵，那香味就纯辣，啥子清香味都没得了❌💨。然后那个汁如果说你吃快了，如果说你吃快了🏃‍♀️💨，它那个汁儿它就会往你的那个喉咙管里头灌💦💧😱，那你就要呛下去😫😣🤧！\n呛到你要喝水🥤💧，喝水，然后一下子又喝不那个😮‍💨😩，说不定那个花椒还很麻😵‍💫🥶👅，麻得舌头都不是自己的了🙀❌，就是你遭都遭不住🙅‍♀️🤯❗❗",
+        "folder": "备忘录"
       },
       {
-        "id": "todo-game-zhuang",
-        "title": "和庄小丞玩游戏机",
-        "body": "去找庄小丞玩游戏机",
-        "folder": "待办"
-      },
-      {
-        "id": "todo-library-xiaole",
-        "title": "和小乐去图书馆",
-        "body": "和小乐一起去图书馆",
-        "folder": "待办"
-      },
-      {
-        "id": "todo-pizza-murien",
-        "title": "给穆瑞恩买披萨",
-        "body": "给穆瑞恩买他最喜欢吃的披萨",
-        "folder": "待办"
+        "id": "note-en-en-rules",
+        "title": "恩恩是天",
+        "body": "恩恩是天 不可辱骂恩恩 必须点赞恩恩的每一条微博 必须主动频繁的找恩恩聊天 必须要细心的照顾好恩恩的小情绪 不许和恩恩玩欲擒故纵让恩恩胡思乱想 不能跟其他人讲话忽视掉恩恩 不能跟恩恩大吼大叫 永远记住恩恩是最可爱的最帅的 我们的宗旨恩恩是天恩恩最大恩恩是宝",
+        "folder": "备忘录"
       }
     ],
     "photos": [
@@ -899,6 +901,131 @@
         "read": true,
         "likes": 0,
         "comments": []
+      }
+    ],
+    "reminders": [
+      {
+        "id": "reminder-pizza-murien",
+        "title": "给穆瑞恩买披萨",
+        "body": "给穆瑞恩买披萨"
+      },
+      {
+        "id": "reminder-game-zhuang",
+        "title": "和庄小丞玩游戏机",
+        "body": "和庄小丞玩游戏机"
+      },
+      {
+        "id": "reminder-library-xiaole",
+        "title": "和小乐去图书馆",
+        "body": "和小乐去图书馆"
+      },
+      {
+        "id": "reminder-hug-muzichen",
+        "title": "每天都要抱抱穆祉丞！",
+        "body": "每天都要抱抱穆祉丞！"
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-muzichen-birthday",
+        "title": "穆祉丞生日",
+        "body": "穆祉丞生日",
+        "time": "2027-11-16"
+      },
+      {
+        "id": "cal-ear-piercing",
+        "title": "穆祉丞打耳洞",
+        "body": "穆祉丞打耳洞",
+        "time": "2027-08-31"
+      },
+      {
+        "id": "cal-debut-anniversary",
+        "title": "穆祉丞出道两周年",
+        "body": "穆祉丞出道两周年",
+        "time": "2027-10-01"
+      },
+      {
+        "id": "cal-public-anniversary",
+        "title": "穆祉丞公开七周年",
+        "body": "穆祉丞公开七周年",
+        "time": "2027-10-06"
+      },
+      {
+        "id": "cal-loreal",
+        "title": "巴黎欧莱雅青春代言人",
+        "body": "巴黎欧莱雅青春代言人",
+        "time": "2027-04-26"
+      },
+      {
+        "id": "cal-shuke",
+        "title": "舒客品牌青春代言人",
+        "body": "舒客品牌青春代言人",
+        "time": "2027-05-15"
+      },
+      {
+        "id": "cal-clear",
+        "title": "清扬品牌高能代言人",
+        "body": "清扬品牌高能代言人",
+        "time": "2027-06-12"
+      },
+      {
+        "id": "cal-liushen",
+        "title": "六神青春爽感代言人",
+        "body": "六神青春爽感代言人",
+        "time": "2027-07-23"
+      },
+      {
+        "id": "cal-cuisengsheng",
+        "title": "脆升升全球品牌代言人",
+        "body": "脆升升全球品牌代言人",
+        "time": "2027-12-10"
+      },
+      {
+        "id": "cal-newyear",
+        "title": "和穆祉丞一起跨年",
+        "body": "和穆祉丞一起跨年",
+        "time": "2026-12-31"
+      }
+    ],
+    "clock": [
+      {
+        "id": "world-paris",
+        "title": "法国巴黎时间",
+        "body": "Europe/Paris"
+      },
+      {
+        "id": "world-beijing",
+        "title": "北京时间",
+        "body": "Asia/Shanghai"
+      },
+      {
+        "id": "world-maldives",
+        "title": "马尔代夫时间",
+        "body": "Indian/Maldives"
+      }
+    ],
+    "weather": [
+      {
+        "id": "weather-chongqing",
+        "title": "重庆",
+        "body": "重庆天气"
+      },
+      {
+        "id": "weather-beijing",
+        "title": "北京",
+        "body": "北京天气"
+      }
+    ],
+    "maps": [
+      {
+        "id": "map-zhuji",
+        "title": "诸暨西施篮球中心",
+        "body": "诸暨西施篮球中心"
+      },
+      {
+        "id": "map-changzhou",
+        "title": "常州新龙湖演艺中心",
+        "body": "常州新龙湖演艺中心"
       }
     ]
   },
