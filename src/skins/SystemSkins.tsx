@@ -409,9 +409,11 @@ export function NotesSkin(p: Props) {
   );
 }
 export function CalendarSkin(p: Props) {
-  const [month, setMonth] = useState(8),
-    [year, setYear] = useState(2026),
-    [day, setDay] = useState(1);
+  const marked = p.items.filter((i) => /^\d{4}-\d{2}-\d{2}/.test(i.time)).sort((a, b) => a.time.localeCompare(b.time));
+  const storyStart = marked.find((i) => i.id === "cal-newyear")?.time.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const [month, setMonth] = useState(storyStart ? Number(storyStart[2]) - 1 : 8),
+    [year, setYear] = useState(storyStart ? Number(storyStart[1]) : 2026),
+    [day, setDay] = useState(storyStart ? Number(storyStart[3]) : 1);
   const prefix = `${year}-${String(month + 1).padStart(2, "0")}`;
   const list = p.items.filter((i) =>
     i.time.startsWith(`${prefix}-${String(day).padStart(2, "0")}`),
@@ -470,7 +472,7 @@ export function CalendarSkin(p: Props) {
             key={i.id}
             onClick={() => p.onItem(i)}
           >
-            <time>{i.time.slice(-5)}</time>
+            <time>{i.time.length === 10 ? "全天" : i.time.slice(-5)}</time>
             <div>
               <strong>{i.title}</strong>
               <p>{meta(i, "location", i.body)}</p>
@@ -478,6 +480,17 @@ export function CalendarSkin(p: Props) {
           </button>
         ))}
         <Empty items={list} label="当天没有日程" />
+        {marked.length > 1 && (
+          <>
+            <h4 className="native-section">全部日期标记（{marked.length}项）</h4>
+            {marked.map((i) => (
+              <button className="calendar-event" key={i.id} onClick={() => p.onItem(i)}>
+                <time>{i.time.slice(0, 10)}</time>
+                <div><strong>{i.title}</strong><p>{meta(i, "location", i.body)}</p></div>
+              </button>
+            ))}
+          </>
+        )}
         <Add p={p} label="添加日程" />
       </div>
     </div>

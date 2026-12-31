@@ -139,6 +139,23 @@ export function validateLayout(raw: unknown, input: Work) {
     ];
     layout.previewLayoutRevision = 2;
   }
+  if (w.id === "new-year-2027-phone" && layout.previewLayoutRevision < 3) {
+    const dockIds = ["phone", "messages", "camera", "wechat"];
+    const dock = dockIds.flatMap((id) => {
+      const app = layout.apps.find((a) => a.id === id);
+      if (!app) return [];
+      app.installed = true;
+      app.visible = true;
+      app.dock = true;
+      app.folder = "";
+      delete layout.positions[id];
+      return [app];
+    });
+    const others = layout.apps.filter((a) => !dockIds.includes(a.id));
+    for (const app of others) app.dock = false;
+    layout.apps = [...others, ...dock];
+    layout.previewLayoutRevision = 3;
+  }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];
     for (const app of layout.apps) {

@@ -632,7 +632,7 @@ function PhoneRuntime({
               <span className="firework-burst burst-right" aria-hidden="true" />
               <div className="new-year-greeting">
                 <span>2027 · HAPPY NEW YEAR</span>
-                <p>此刻最幸福的人正在读这段话，新年快乐，小纸团</p>
+                <p>此刻最幸福的人正在读这段话，新年快乐</p>
               </div>
             </div>
           )}
