@@ -1,4 +1,5 @@
 import { AudioPlayer, useTrack } from "../audio";
+import { storyTrackId, useStoryMusic } from "../StoryMusic";
 import { useSkinState } from "../skinState";
 import {
   Bookmark,
@@ -8,6 +9,7 @@ import {
   Home,
   MessageCircle,
   Music,
+  Pause,
   Play,
   Plus,
   Search,
@@ -39,6 +41,8 @@ function TrackPlayer({
   p: Props;
   onNext: () => void;
 }) {
+  const music = useStoryMusic();
+  const background = item.id === storyTrackId && p.appId === "netease" ? music : null;
   return (
     <div className="track-player">
       <button onClick={() => p.onItem(item)}>
@@ -50,12 +54,16 @@ function TrackPlayer({
           <small>{item.sender}</small>
         </span>
       </button>
-      {item.kind === "audio" && safeMedia(item.media) ? (
+      {background ? (
+        <button data-story-music-control aria-label={background.playing ? "暂停音乐" : "播放音乐"} onClick={background.toggle}>
+          {background.playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
+        </button>
+      ) : item.kind === "audio" && safeMedia(item.media) ? (
         <AudioPlayer p={p} item={item} />
       ) : (
         <button onClick={() => p.onItem(item)}>查看</button>
       )}
-      <button aria-label="下一首" onClick={onNext}>
+      <button aria-label="下一首" data-story-music-control onClick={() => background ? background.restart() : onNext()}>
         <SkipForward size={19} />
       </button>
     </div>
@@ -151,9 +159,11 @@ export function SpotifySkin(p: Props) {
   );
 }
 export function NeteaseSkin(p: Props) {
+  const music = useStoryMusic();
   const { tab, setTab, q, setQ, items } = useContent(p, "发现");
   const [folder, setFolder] = useState(""),
     [track, setTrack] = useTrack(p, items);
+  const activeTrack = track ?? (music ? items.find((i) => i.id === storyTrackId) : undefined);
   const list = folder
     ? items.filter((i) => (i.folder || "我的歌单") === folder)
     : items;
@@ -197,6 +207,7 @@ export function NeteaseSkin(p: Props) {
             <button
               onClick={() => {
                 setTrack(i);
+                if (music && i.id === storyTrackId) music.play();
               }}
             >
               {i.kind !== "audio" && safeMedia(i.media).startsWith("data:image/") ? (
@@ -219,14 +230,14 @@ export function NeteaseSkin(p: Props) {
         ))}
         <Empty items={list} />
       </div>
-      {track && (
+      {activeTrack && (
         <TrackPlayer
-          item={track}
+          item={activeTrack}
           p={p}
           onNext={() =>
             setTrack(
               items[
-                (items.findIndex((i) => i.id === track.id) + 1) % items.length
+                (items.findIndex((i) => i.id === activeTrack.id) + 1) % items.length
               ],
             )
           }

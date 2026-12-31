@@ -1,4 +1,5 @@
 import { StatusGlyph } from "./ios/StatusGlyph";
+import { StoryMusicProvider } from "./StoryMusic";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
 import { NativeCalculator } from "./ios/Calculator";
 import { HomeLauncher } from "./launcher/HomeLauncher";
@@ -331,6 +332,7 @@ function PhoneRuntime({
       style={{ "--phone-scale": deviceScale } as CSSProperties}
       className={`phone-shell ios18 ${work.phone.theme === "dark" ? "dark-phone" : ""}`}
     >
+      <StoryMusicProvider enabled={!creator && work.id === "new-year-2027-phone"} finished={newYearComplete}>
       <KeyboardContext.Provider value={setKeyboard}>
         <div
           className={`phone-screen wallpaper-${work.phone.wallpaper} ${locked ? "is-locked" : ""} ${app ? "in-app" : ""} ${keyboard ? "keyboard-open" : ""}`}
@@ -838,6 +840,7 @@ function PhoneRuntime({
           <div className="hardware-reflection" />
         </div>
       </KeyboardContext.Provider>
+      </StoryMusicProvider>
     </div>
   );
 }

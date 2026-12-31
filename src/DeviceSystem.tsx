@@ -1,4 +1,5 @@
 import { SystemNotifications } from "./SystemNotifications";
+import { useStoryMusic } from "./StoryMusic";
 import {
   ConnectivityModule,
   SliderModule,
@@ -60,41 +61,33 @@ export function NativeComposer({
     </button>
   );
 }
-// A story-only playback display, not a connection to a music service.
 function LockMusic({ tracks }: { tracks: Work["data"][string] }) {
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [progress, setProgress] = useState(32);
-  const track = tracks[index % tracks.length];
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setProgress((p) => (p + 1) % 101), 1000);
-    return () => window.clearInterval(timer);
-  }, [playing]);
-  const skip = (direction: number) => {
-    setIndex((i) => (i + direction + tracks.length) % tracks.length);
-    setProgress(0);
-  };
+  const music = useStoryMusic();
+  const track = tracks[0];
   const cover = safeMedia(track.media);
+  const playing = music?.playing ?? false;
+  const status = music?.status === "waiting" ? "轻触播放" :
+    music?.status === "error" ? "音频暂时无法播放" :
+    playing ? "正在播放" : "已暂停";
   return (
-    <section className="lock-music-card" aria-label="锁屏音乐">
+    <section className="lock-music-card" aria-label="锁屏音乐" data-story-music-control>
       <div className="lock-music-info">
         {cover ? <img src={cover} alt="歌曲封面" /> : <Music2 size={30} />}
         <div>
-          <small>{playing ? "正在播放" : "已暂停"} · 网易云音乐</small>
+          <small>{status} · 网易云音乐</small>
           <strong>{track.title}</strong>
         </div>
       </div>
       <div className="lock-music-controls">
-        <input aria-label="音乐播放进度" type="range" min={0} max={100}
-          value={progress} onChange={(e) => setProgress(Number(e.target.value))}
+        <input aria-label="音乐播放进度" type="range" min={0} max={100} step={0.1}
+          value={music?.progress ?? 0} onChange={(e) => music?.seek(Number(e.target.value))}
           onPointerDown={(e) => e.stopPropagation()} />
         <div>
-          <button aria-label="上一首" onClick={() => skip(-1)}><SkipBack size={20} fill="currentColor" /></button>
-          <button aria-label={playing ? "暂停音乐" : "播放音乐"} onClick={() => setPlaying((v) => !v)}>
+          <button aria-label="上一首" onClick={music?.restart}><SkipBack size={20} fill="currentColor" /></button>
+          <button aria-label={playing ? "暂停音乐" : "播放音乐"} onClick={music?.toggle}>
             {playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
           </button>
-          <button aria-label="下一首" onClick={() => skip(1)}><SkipForward size={20} fill="currentColor" /></button>
+          <button aria-label="下一首" onClick={music?.restart}><SkipForward size={20} fill="currentColor" /></button>
         </div>
       </div>
     </section>
@@ -291,6 +284,8 @@ export function ControlCenter({
   const [brightness, setBrightness] = useState(50),
     [volume, setVolume] = useState(25);
   const [tool, setTool] = useState("");
+  const music = useStoryMusic();
+  const isPlaying = music?.playing ?? playing;
   return (
     <motion.div
       className="system-panel device-control"
@@ -356,20 +351,21 @@ export function ControlCenter({
             <Airplay size={21} />
           </div>
           <div className="cc-media-title">
-            <strong>{playing ? "测试播放" : "未在播放"}</strong>
+            <strong>{music ? "阴天也会有烦恼吗" : playing ? "测试播放" : "未在播放"}</strong>
             <small>音乐</small>
           </div>
           <div>
-            <button aria-label="上一首">
+            <button aria-label="上一首" data-story-music-control onClick={music?.restart}>
               <SkipForward style={{ transform: "rotate(180deg)" }} />
             </button>
             <button
-              aria-label={playing ? "暂停" : "播放"}
-              onClick={() => setPlaying(!playing)}
+              aria-label={isPlaying ? "暂停" : "播放"}
+              data-story-music-control
+              onClick={() => music ? music.toggle() : setPlaying(!playing)}
             >
-              <Play fill="currentColor" />
+              {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
             </button>
-            <button aria-label="下一首">
+            <button aria-label="下一首" data-story-music-control onClick={music?.restart}>
               <SkipForward />
             </button>
           </div>
