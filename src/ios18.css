@@ -1093,6 +1093,8 @@
 
 /* Decorative notification dots for the requested New Year story apps. */
 .ios18 .app-badge.app-badge-dot {
+  top: 0;
+  right: -5px;
   width: 17px;
   min-width: 17px;
   height: 17px;
