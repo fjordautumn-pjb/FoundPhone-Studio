@@ -25,7 +25,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { download } from "../io";
 import { safeMedia, type Item } from "../schema";
 import {
@@ -414,10 +414,18 @@ export function CalendarSkin(p: Props) {
   const [month, setMonth] = useState(storyStart ? Number(storyStart[2]) - 1 : 8),
     [year, setYear] = useState(storyStart ? Number(storyStart[1]) : 2026),
     [day, setDay] = useState(storyStart ? Number(storyStart[3]) : 1);
+  const scroll = useRef<HTMLDivElement>(null);
   const prefix = `${year}-${String(month + 1).padStart(2, "0")}`;
-  const list = p.items.filter((i) =>
-    i.time.startsWith(`${prefix}-${String(day).padStart(2, "0")}`),
-  );
+  const dateKey = (d: number) => `${prefix}-${String(d).padStart(2, "0")}`;
+  const eventsOn = (d: number) => marked.filter((i) => i.time.slice(0, 10) === dateKey(d));
+  const list = eventsOn(day);
+  const jumpTo = (item: Item) => {
+    const [y, m, d] = item.time.slice(0, 10).split("-").map(Number);
+    setYear(y);
+    setMonth(m - 1);
+    setDay(d);
+    scroll.current?.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const move = (d: number) => {
     const date = new Date(Date.UTC(year, month + d, 1));
     setYear(date.getUTCFullYear());
@@ -429,7 +437,7 @@ export function CalendarSkin(p: Props) {
   return (
     <div className="catalog-skin native-calendar">
       <Header p={p} />
-      <div className="catalog-scroll">
+      <div className="catalog-scroll" ref={scroll}>
         <div className="month-title">
           <button aria-label="上个月" onClick={() => move(-1)}>
             <ChevronLeft />
@@ -448,20 +456,28 @@ export function CalendarSkin(p: Props) {
           {Array.from({ length: first }, (_, i) => (
             <span key={"blank" + i} />
           ))}
-          {Array.from({ length: days }, (_, i) => (
-            <button
-              className={day === i + 1 ? "selected" : ""}
-              key={i}
-              onClick={() => setDay(i + 1)}
-            >
-              {i + 1}
-              {p.items.some((x) =>
-                x.time.startsWith(
-                  `${prefix}-${String(i + 1).padStart(2, "0")}`,
-                ),
-              ) && <i />}
-            </button>
-          ))}
+          {Array.from({ length: days }, (_, i) => {
+            const date = i + 1;
+            const entries = eventsOn(date);
+            const label = entries.map((entry) => entry.title).join("、");
+            return (
+              <button
+                className={`calendar-day${day === date ? " selected" : ""}${entries.length ? " marked" : ""}`}
+                key={date}
+                aria-label={entries.length ? `${month + 1}月${date}日：${label}` : undefined}
+                aria-pressed={day === date}
+                title={label || undefined}
+                onClick={() => setDay(date)}
+              >
+                <span className="calendar-date-number">{date}</span>
+                {entries.length > 0 && (
+                  <span className="calendar-date-event">
+                    {entries[0].title}{entries.length > 1 ? ` +${entries.length - 1}` : ""}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
         <h4 className="native-section">
           {month + 1} 月 {day} 日
@@ -484,7 +500,7 @@ export function CalendarSkin(p: Props) {
           <>
             <h4 className="native-section">全部日期标记（{marked.length}项）</h4>
             {marked.map((i) => (
-              <button className="calendar-event" key={i.id} onClick={() => p.onItem(i)}>
+              <button className="calendar-event calendar-jump" key={i.id} onClick={() => jumpTo(i)}>
                 <time>{i.time.slice(0, 10)}</time>
                 <div><strong>{i.title}</strong><p>{meta(i, "location", i.body)}</p></div>
               </button>
@@ -548,6 +564,14 @@ export function MailSkin(p: Props) {
 }
 export function ClockSkin(p: Props) {
   const { tab, setTab, items } = useContent(p, "闹钟");
+  const isWorldClock = (item: Item) =>
+    item.folder === "世界时钟" ||
+    meta(item, "clockType") === "world" ||
+    Boolean(meta(item, "city")) ||
+    item.id.startsWith("world-");
+  const list = items.filter((item) =>
+    tab === "世界时钟" ? isWorldClock(item) : !isWorldClock(item),
+  );
   const [enabled, setEnabled] = useSkinState<string[]>(p, "alarms", []),
     [seconds, setSeconds] = useState(0),
     [running, setRunning] = useState(false);
@@ -582,7 +606,7 @@ export function ClockSkin(p: Props) {
             </div>
           </div>
         ) : (
-          items.map((i) => (
+          list.map((i) => (
             <div className="alarm-row" key={i.id}>
               <button onClick={() => p.onItem(i)}>
                 <time>{meta(i, "clock", i.time.slice(-5))}</time>
@@ -612,6 +636,10 @@ export function ClockSkin(p: Props) {
             </div>
           ))
         )}
+        {tab !== "秒表" && (
+          <Empty items={list} label={tab === "世界时钟" ? "暂无世界时钟" : "暂无闹钟"} />
+        )}
+        {tab === "闹钟" && <Add p={p} label="添加闹钟" />}
       </div>
       <Tabs
         tabs={["世界时钟", "闹钟", "秒表"]}

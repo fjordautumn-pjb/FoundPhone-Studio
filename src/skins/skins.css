@@ -667,7 +667,7 @@
 }
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 5px 2px;
   padding: 0 11px 18px;
 }
@@ -677,26 +677,42 @@
   font-size: 9px;
   padding: 6px 0;
 }
-.calendar-grid button {
-  position: relative;
-  height: 34px;
+.calendar-grid .calendar-day {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 5px 2px;
   font-size: 13px;
-  border-radius: 50%;
-  margin: 0 2px;
+  border-radius: 7px;
 }
-.calendar-grid .selected {
-  background: #ef4c4c;
+.calendar-grid .calendar-day.marked {
+  background: #fff0eb;
+  color: #b94b62;
+  box-shadow: inset 0 0 0 1px #e7a9b2;
+}
+.calendar-grid .calendar-day.selected {
+  background: #df687f;
   color: white;
 }
-.calendar-grid button > i {
-  width: 3px;
-  height: 3px;
-  background: #aaa;
-  border-radius: 50%;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+.calendar-date-number {
+  line-height: 16px;
+  font-weight: 600;
+}
+.calendar-date-event {
+  display: -webkit-box;
+  width: 100%;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 8px;
+  line-height: 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .calendar-event {
   display: flex;
@@ -4129,4 +4145,19 @@
 }
 .catalog-slot[hidden] {
   display: none;
+}
+
+/* Album artwork supplied with a story's music entry */
+.netease-track img.music-cover,
+.track-player img.music-cover-mini {
+  display: block;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.track-player img.music-cover-mini {
+  width: 38px;
+  height: 38px;
 }

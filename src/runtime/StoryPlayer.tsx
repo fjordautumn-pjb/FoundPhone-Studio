@@ -24,7 +24,9 @@ function StoryPlayer() {
       .then((x) => {
         const w = validateWork(x);
         document.title =
-          w.title === "捡手机" ? "捡手机" : w.title + " · 捡手机";
+          w.id === "new-year-2027-phone" || w.title === "捡手机"
+            ? w.title
+            : w.title + " · 捡手机";
         setWork(w);
       })
       .catch((e) => {

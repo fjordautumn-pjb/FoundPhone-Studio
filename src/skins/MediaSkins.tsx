@@ -42,7 +42,9 @@ function TrackPlayer({
   return (
     <div className="track-player">
       <button onClick={() => p.onItem(item)}>
-        <Music size={20} />
+        {item.kind !== "audio" && safeMedia(item.media).startsWith("data:image/") ? (
+          <Media item={item} className="music-cover-mini" />
+        ) : <Music size={20} />}
         <span>
           {item.title}
           <small>{item.sender}</small>
@@ -197,7 +199,9 @@ export function NeteaseSkin(p: Props) {
                 setTrack(i);
               }}
             >
-              <span>{n + 1}</span>
+              {i.kind !== "audio" && safeMedia(i.media).startsWith("data:image/") ? (
+                <Media item={i} className="music-cover" />
+              ) : <span>{n + 1}</span>}
               <div>
                 <strong>{i.title}</strong>
                 <small>
