@@ -3,7 +3,7 @@
   "id": "new-year-2027-phone",
   "title": "跨年夜的四份新年祝福",
   "description": "2026年12月31日的跨年夜。解锁手机，依次打开四个人的微信聊天，读完全部消息后迎接新年。",
-  "revision": 6,
+  "revision": 7,
   "phone": {
     "owner": "小纸",
     "date": "2026-12-31",
@@ -1229,15 +1229,9 @@
           "value": true
         }
       ],
-      "actions": [
-        {
-          "type": "time",
-          "key": "clock",
-          "value": "23:59:55"
-        }
-      ],
+      "actions": [],
       "next": [
-        "new-year-countdown"
+        "after-wechat-pause"
       ],
       "once": true
     },
@@ -1414,15 +1408,9 @@
           "value": true
         }
       ],
-      "actions": [
-        {
-          "type": "time",
-          "key": "clock",
-          "value": "23:59:55"
-        }
-      ],
+      "actions": [],
       "next": [
-        "new-year-countdown"
+        "after-wechat-pause"
       ],
       "once": true
     },
@@ -1599,15 +1587,9 @@
           "value": true
         }
       ],
-      "actions": [
-        {
-          "type": "time",
-          "key": "clock",
-          "value": "23:59:55"
-        }
-      ],
+      "actions": [],
       "next": [
-        "new-year-countdown"
+        "after-wechat-pause"
       ],
       "once": true
     },
@@ -1784,23 +1766,17 @@
           "value": true
         }
       ],
-      "actions": [
-        {
-          "type": "time",
-          "key": "clock",
-          "value": "23:59:55"
-        }
-      ],
+      "actions": [],
       "next": [
-        "new-year-countdown"
+        "after-wechat-pause"
       ],
       "once": true
     },
     {
       "id": "new-year-countdown",
-      "label": "跨年五秒倒计时",
+      "label": "跨年十秒倒计时",
       "type": "delay",
-      "delayMs": 5000,
+      "delayMs": 10000,
       "actions": [
         {
           "type": "time",
@@ -1835,9 +1811,20 @@
     },
     {
       "id": "new-year-ending",
-      "label": "跨年烟花",
+      "label": "最幸福的人\n新年快乐",
       "type": "ending",
       "next": [],
+      "once": true
+    },
+    {
+      "id": "after-wechat-pause",
+      "label": "四个人的微信都说完后等待三秒",
+      "type": "delay",
+      "delayMs": 3000,
+      "actions": [],
+      "next": [
+        "new-year-countdown"
+      ],
       "once": true
     }
   ],
