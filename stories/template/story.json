@@ -3,7 +3,7 @@
   "id": "new-year-2027-phone",
   "title": "跨年夜的四份新年祝福",
   "description": "2026年12月31日的跨年夜。解锁手机，依次打开四个人的微信聊天，读完全部消息后迎接新年。",
-  "revision": 11,
+  "revision": 12,
   "phone": {
     "owner": "小纸",
     "date": "2026-12-31",
@@ -11,7 +11,7 @@
     "battery": 86,
     "network": "5G",
     "wallpaper": "orange-pink",
-    "theme": "orange-pink",
+    "theme": "light",
     "passcode": "1116",
     "notifications": true
   },
