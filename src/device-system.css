@@ -1393,3 +1393,24 @@
 .ios18 .phone-screen.wallpaper-orange-pink .wallpaper-orb {
   display: none;
 }
+
+/* Story playback display above the existing lock-screen notifications. */
+.ios18 .lock-music-card {
+  margin: 0 3px 8px;
+  padding: 10px 13px 8px;
+  border: 1px solid #fff6;
+  border-radius: 18px;
+  color: #492b32;
+  background: #fff4e7c7;
+  backdrop-filter: blur(22px);
+}
+.ios18 .lock-music-info { display: flex; align-items: center; gap: 11px; }
+.ios18 .lock-music-info img { width: 49px; height: 49px; border-radius: 8px; object-fit: cover; flex: none; }
+.ios18 .lock-music-info > div { min-width: 0; flex: 1; }
+.ios18 .lock-music-info small { display: block; font-size: 12px; color: #79545a; margin-bottom: 4px; }
+.ios18 .lock-music-info strong { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ios18 .lock-music-controls { display: flex; flex-direction: column; align-items: stretch; gap: 1px; }
+.ios18 .lock-music-controls input { width: 100%; height: 13px; margin: 5px 0 0; accent-color: #b65f72; touch-action: pan-x; }
+.ios18 .lock-music-controls > div { display: flex; justify-content: center; align-items: center; gap: 39px; }
+.ios18 .lock-music-controls button { display: grid; place-items: center; width: 38px; height: 30px; border: 0; background: transparent; color: inherit; }
+.ios18 .lock-has-music .notice-copy > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

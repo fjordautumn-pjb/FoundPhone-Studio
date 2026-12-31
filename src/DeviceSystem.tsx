@@ -13,6 +13,8 @@ import {
   ChevronDown,
   Play,
   SkipForward,
+  SkipBack,
+  Pause,
   Moon,
   RotateCcw,
   Monitor,
@@ -38,7 +40,7 @@ import {
   Lock,
 } from "lucide-react";
 import { motion } from "motion/react";
-import type { Work } from "./schema";
+import { safeMedia, type Work } from "./schema";
 export const KeyboardContext = createContext<(open: boolean) => void>(() => {});
 export function NativeComposer({
   creator,
@@ -56,6 +58,46 @@ export function NativeComposer({
     >
       {creator ? "添加消息" : ""}
     </button>
+  );
+}
+// A story-only playback display, not a connection to a music service.
+function LockMusic({ tracks }: { tracks: Work["data"][string] }) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [progress, setProgress] = useState(32);
+  const track = tracks[index % tracks.length];
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setProgress((p) => (p + 1) % 101), 1000);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+  const skip = (direction: number) => {
+    setIndex((i) => (i + direction + tracks.length) % tracks.length);
+    setProgress(0);
+  };
+  const cover = safeMedia(track.media);
+  return (
+    <section className="lock-music-card" aria-label="锁屏音乐">
+      <div className="lock-music-info">
+        {cover ? <img src={cover} alt="歌曲封面" /> : <Music2 size={30} />}
+        <div>
+          <small>{playing ? "正在播放" : "已暂停"} · 网易云音乐</small>
+          <strong>{track.title}</strong>
+        </div>
+      </div>
+      <div className="lock-music-controls">
+        <input aria-label="音乐播放进度" type="range" min={0} max={100}
+          value={progress} onChange={(e) => setProgress(Number(e.target.value))}
+          onPointerDown={(e) => e.stopPropagation()} />
+        <div>
+          <button aria-label="上一首" onClick={() => skip(-1)}><SkipBack size={20} fill="currentColor" /></button>
+          <button aria-label={playing ? "暂停音乐" : "播放音乐"} onClick={() => setPlaying((v) => !v)}>
+            {playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
+          </button>
+          <button aria-label="下一首" onClick={() => skip(1)}><SkipForward size={20} fill="currentColor" /></button>
+        </div>
+      </div>
+    </section>
   );
 }
 export function DeviceLock({
@@ -82,6 +124,9 @@ export function DeviceLock({
   onLight: () => void;
 }) {
   const [code, setCode] = useState("");
+  const lockTracks = work.id === "new-year-2027-phone"
+    ? (work.data.netease ?? []).filter((item) => item.id === "netease-song-yintian")
+    : [];
   useEffect(() => {
     if (error) setCode("");
   }, [error]);
@@ -124,7 +169,8 @@ export function DeviceLock({
             </p>
             <h1>{time}</h1>
           </div>
-          <div className="lock-notifications">
+          <div className={"lock-notifications" + (lockTracks.length ? " lock-has-music" : "")}>
+            {lockTracks.length > 0 && <LockMusic tracks={lockTracks} />}
             {work.phone.notifications && (
               <SystemNotifications
                 compact

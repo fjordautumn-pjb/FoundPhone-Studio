@@ -54,7 +54,7 @@ export function ensureAppStore(work: Work): Work {
 }
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
-  return {
+  const layout: DeviceLayout = {
     version: 1,
     workId: w.id,
     previewLayoutRevision: w.id === "ui-test-phone-v2" ? 1 : 0,
@@ -70,6 +70,7 @@ export function defaultLayout(input: Work): DeviceLayout {
     cleared: [],
     positions: {},
   };
+  return w.id === "new-year-2027-phone" ? validateLayout(layout, w) : layout;
 }
 export function validateLayout(raw: unknown, input: Work) {
   const w = ensureAppStore(input);
@@ -155,6 +156,41 @@ export function validateLayout(raw: unknown, input: Work) {
     for (const app of others) app.dock = false;
     layout.apps = [...others, ...dock];
     layout.previewLayoutRevision = 3;
+  }
+  if (w.id === "new-year-2027-phone" && layout.previewLayoutRevision < 4) {
+    const musicIds = ["netease", "music"];
+    const oldNetease = layout.positions.netease;
+    for (const app of layout.apps) {
+      if (musicIds.includes(app.id)) {
+        app.installed = true;
+        app.visible = true;
+        app.dock = false;
+        app.folder = "";
+        delete layout.positions[app.id];
+      }
+    }
+    // Keep the existing second-page slot when possible; only place the two
+    // music icons, letting the normal grid pack unrelated icons as before.
+    const rest = homeEntries(layout).filter((e) => !musicIds.includes(e.key));
+    const reserve = (page: number, preferred?: { x: number; y: number }) => {
+      const cells = packHome(rest, layout.positions)[page] ?? [];
+      const isFree = (x: number, y: number) =>
+        !cells.some((c) => x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h);
+      if (preferred && isFree(preferred.x, preferred.y))
+        return { page, x: preferred.x, y: preferred.y };
+      for (let y = 0; y < 6; y++)
+        for (let x = 0; x < 4; x++)
+          if (isFree(x, y)) return { page, x, y };
+      // If the page is full, let one icon reflow to the next available slot.
+      const cell = cells.find((c) => c.w === 1 && c.h === 1 && !layout.positions[c.entry.key])
+        ?? cells.find((c) => c.w === 1 && c.h === 1)
+        ?? cells[0];
+      delete layout.positions[cell.entry.key];
+      return { page, x: cell.x, y: cell.y };
+    };
+    layout.positions.netease = reserve(0);
+    layout.positions.music = reserve(1, oldNetease?.page === 1 ? oldNetease : undefined);
+    layout.previewLayoutRevision = 4;
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
     const visibleApps = ["wechat", "douyin"];

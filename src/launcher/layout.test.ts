@@ -120,7 +120,7 @@ it("migrates preview folders once while preserving custom folders and widgets", 
 });
 
 
-it("keeps the requested New Year apps, moves four icons and Safari to page two, and docks WeChat", () => {
+it("keeps the requested New Year apps and music on separate pages, and docks WeChat", () => {
   const w = compileStory(template).work;
   const old = defaultLayout(w);
   old.previewLayoutRevision = 1;
@@ -131,14 +131,33 @@ it("keeps the requested New Year apps, moves four icons and Safari to page two, 
     app.folder = "";
   });
   const migrated = validateLayout(old, w);
-  for (const id of ["redbook", "bilibili", "alipay", "taobao", "netease", "delivery", "tiktok", "safari"]) {
+  for (const id of ["redbook", "bilibili", "alipay", "taobao", "music", "delivery", "tiktok", "safari"]) {
     const app = migrated.apps.find((item) => item.id === id)!;
     expect(app.installed && app.visible && !app.dock).toBe(true);
     expect(migrated.positions[id]?.page).toBe(1);
   }
+  expect(migrated.positions.netease?.page).toBe(0);
+  expect(migrated.apps.find((item) => item.id === "netease")?.installed).toBe(true);
   expect(migrated.apps.find((item) => item.id === "wechat")?.dock).toBe(true);
   for (const id of ["forum", "whatsapp", "instagram", "twitter", "telegram", "discord", "youtube", "line", "snapchat", "facebook", "messenger", "reddit", "spotify", "netflix", "pinterest", "threads", "kakao"]) {
     const app = migrated.apps.find((item) => item.id === id)!;
     expect(app.installed || app.visible).toBe(false);
+  }
+});
+
+it("places both music apps on their intended pages for new and existing saves", () => {
+  const w = compileStory(template).work;
+  const fresh = defaultLayout(w);
+  const old = structuredClone(fresh);
+  old.previewLayoutRevision = 3;
+  old.positions.netease = { page: 1, x: 0, y: 1 };
+  delete old.positions.music;
+  old.apps.find((a) => a.id === "music")!.installed = false;
+  old.apps.find((a) => a.id === "music")!.visible = false;
+  for (const layout of [fresh, validateLayout(old, w)]) {
+    const pages = packHome(homeEntries(layout), layout.positions);
+    expect(pages[0].some((c) => c.entry.key === "netease")).toBe(true);
+    expect(pages[1].some((c) => c.entry.key === "music")).toBe(true);
+    expect(layout.previewLayoutRevision).toBe(4);
   }
 });
